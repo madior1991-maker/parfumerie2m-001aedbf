@@ -104,8 +104,8 @@ let customCollectionsPromise: Promise<CustomCollection[]> | null = null;
 export function loadCustomCollections() {
   customCollectionsPromise ??= (async () => {
     try {
-      const { supabase } = await import("@/integrations/supabase/client");
-      const { data } = await supabase.from("products").select("collection,price,description");
+      const { fetchProductRows } = await import("@/lib/fetch-products");
+      const data = await fetchProductRows();
       const byValue = new Map<string, CustomCollection>();
       for (const row of data ?? []) {
         if (row.description === DELETED_PRODUCT_MARKER) continue;

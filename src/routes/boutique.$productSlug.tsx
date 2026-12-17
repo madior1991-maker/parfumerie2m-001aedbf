@@ -21,7 +21,7 @@ import {
   slugifyProduct,
   type BoutiqueProduct,
 } from "@/lib/catalog-data";
-import { supabase } from "@/integrations/supabase/client";
+import { fetchProductRows } from "@/lib/fetch-products";
 import { mergeLiveCatalog } from "@/lib/live-catalog";
 import { displayPhone } from "@/lib/perfume-data";
 
@@ -127,8 +127,8 @@ function ProductPage() {
 
   useEffect(() => {
     const loadProducts = async () => {
-      const { data } = await supabase.from("products").select("*");
-      setProducts(mergeLiveCatalog(data ?? []));
+      const data = await fetchProductRows();
+      setProducts(mergeLiveCatalog(data));
       setLoaded(true);
     };
     void loadProducts();

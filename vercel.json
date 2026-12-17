@@ -1,5 +1,5 @@
 {
-  "buildCommand": "node scripts/generate-sitemap.mjs && vite build && node scripts/prerender-meta.mjs && node scripts/prerender-products.mjs",
+  "buildCommand": "node scripts/snapshot-products.mjs && node scripts/generate-sitemap.mjs && vite build && node scripts/prerender-meta.mjs && node scripts/prerender-products.mjs",
   "outputDirectory": "dist",
   "redirects": [
     {

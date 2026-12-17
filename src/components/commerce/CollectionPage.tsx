@@ -17,7 +17,7 @@ import {
   type BoutiqueProduct,
   type Collection,
 } from "@/lib/catalog-data";
-import { supabase } from "@/integrations/supabase/client";
+import { fetchProductRows } from "@/lib/fetch-products";
 import { mergeLiveCatalog } from "@/lib/live-catalog";
 
 export type CollectionPageProps = {
@@ -55,8 +55,8 @@ export function CollectionPage({
 
   useEffect(() => {
     void (async () => {
-      const { data } = await supabase.from("products").select("*");
-      setProducts(mergeLiveCatalog(data ?? []));
+      const data = await fetchProductRows();
+      setProducts(mergeLiveCatalog(data));
       setLoaded(true);
     })();
   }, []);

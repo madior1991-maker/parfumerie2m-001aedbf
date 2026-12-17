@@ -18,7 +18,7 @@ import {
   slugifyProduct,
   type BoutiqueProduct,
 } from "@/lib/catalog-data";
-import { supabase } from "@/integrations/supabase/client";
+import { fetchProductRows } from "@/lib/fetch-products";
 import { mergeLiveCatalog } from "@/lib/live-catalog";
 import { whatsappUrl } from "@/lib/perfume-data";
 import { SeoText, seoMeta } from "@/components/commerce/SeoText";
@@ -266,8 +266,8 @@ function Index() {
 
   useEffect(() => {
     const loadFeaturedProducts = async () => {
-      const { data } = await supabase.from("products").select("*");
-      const liveProducts = mergeLiveCatalog(data ?? []);
+      const data = await fetchProductRows();
+      const liveProducts = mergeLiveCatalog(data);
       setFeaturedProducts(pickFeaturedProducts(liveProducts));
     };
     void loadFeaturedProducts();

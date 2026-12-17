@@ -17,7 +17,7 @@ import {
   type BoutiqueProduct,
   type Collection,
 } from "@/lib/catalog-data";
-import { supabase } from "@/integrations/supabase/client";
+import { fetchProductRows } from "@/lib/fetch-products";
 import { mergeLiveCatalog } from "@/lib/live-catalog";
 import { PocketShowcase } from "@/components/commerce/PocketShowcase";
 import { SeoText, seoMeta } from "@/components/commerce/SeoText";
@@ -110,8 +110,8 @@ function BoutiquePage() {
   }, []);
 
   const loadProducts = async () => {
-    const { data } = await supabase.from("products").select("*");
-    setProducts(mergeLiveCatalog(data ?? []));
+    const data = await fetchProductRows();
+    setProducts(mergeLiveCatalog(data));
   };
 
   // Les nouveautés d'abord (ajoutées depuis 14 jours, les plus récentes en tête),

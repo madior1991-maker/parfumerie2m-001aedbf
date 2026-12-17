@@ -9,7 +9,7 @@ import { PriceTag } from "@/components/commerce/PriceTag";
 import { SiteLayout } from "@/components/commerce/SiteLayout";
 import { WhatsAppLogo } from "@/components/commerce/WhatsAppLogo";
 import { Button } from "@/components/ui/button";
-import { supabase } from "@/integrations/supabase/client";
+import { fetchProductRows } from "@/lib/fetch-products";
 import { track } from "@/lib/analytics";
 import { optimizedProductImageUrl } from "@/lib/catalog-data";
 import {
@@ -46,12 +46,9 @@ function QuizPage() {
 
   useEffect(() => {
     let alive = true;
-    supabase
-      .from("products")
-      .select("*")
-      .then(({ data }) => {
-        if (alive && data) setProducts(mergeLiveCatalog(data));
-      });
+    void fetchProductRows().then((data) => {
+      if (alive && data.length) setProducts(mergeLiveCatalog(data));
+    });
     return () => {
       alive = false;
     };

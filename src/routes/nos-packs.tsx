@@ -14,7 +14,7 @@ import {
   type BoutiqueProduct,
 } from "@/lib/catalog-data";
 import { mergeLiveCatalog } from "@/lib/live-catalog";
-import { supabase } from "@/integrations/supabase/client";
+import { fetchProductRows } from "@/lib/fetch-products";
 import { whatsappUrl } from "@/lib/perfume-data";
 import { cn } from "@/lib/utils";
 
@@ -235,8 +235,8 @@ function CoffretSignaturePage() {
 
   useEffect(() => {
     void (async () => {
-      const { data } = await supabase.from("products").select("*");
-      if (!data?.length) return;
+      const data = await fetchProductRows();
+      if (!data.length) return;
       // Les parfums de poche sont masqués un par un dans l'admin (vente en pack seulement) :
       // leur liste reste celle du catalogue.
       const live = buildPackOptions(mergeLiveCatalog(data));
