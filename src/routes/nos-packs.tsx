@@ -178,14 +178,14 @@ function buildPackOptions(products: BoutiqueProduct[]): Record<CoffretCollection
   return result;
 }
 
-const collectionOrder: CoffretCollection[] = ["cadeau", "haqqi", "scentlab", "pocket"];
+const collectionOrder: CoffretCollection[] = ["haqqi", "scentlab", "pocket"];
 const staticPackOptions = buildPackOptions(catalog);
 const genderTabs = ["Tous", "Homme", "Femme", "Unisex"] as const;
 type GenderTab = (typeof genderTabs)[number];
 
 type PackParam = "fin-annee" | "haqqi" | "scentlab" | "poche";
 const toPackParam = (c: CoffretCollection): PackParam => (c === "pocket" ? "poche" : c === "cadeau" ? "fin-annee" : c);
-const fromPackParam = (p: PackParam): CoffretCollection => (p === "poche" ? "pocket" : p === "fin-annee" ? "cadeau" : p);
+const fromPackParam = (p: PackParam): CoffretCollection => (p === "poche" ? "pocket" : p === "fin-annee" ? "haqqi" : p);
 
 // Dans l'adresse : ?pack=fin-annee, ?pack=haqqi, ?pack=scentlab ou ?pack=poche (« pocket » reste accepté pour les anciens liens).
 function validatePackSearch(search: Record<string, unknown>): { pack?: PackParam } {
@@ -215,7 +215,7 @@ function packImage(base: string, width: 400 | 800 = 400) {
 
 function CoffretSignaturePage() {
   const search = Route.useSearch();
-  const [selectedCollection, setSelectedCollection] = useState<CoffretCollection>(search.pack ? fromPackParam(search.pack) : "cadeau");
+  const [selectedCollection, setSelectedCollection] = useState<CoffretCollection>(search.pack ? fromPackParam(search.pack) : "haqqi");
   const [selections, setSelections] = useState<Record<CoffretCollection, string[]>>({
     cadeau: [],
     haqqi: [],
@@ -313,7 +313,7 @@ function CoffretSignaturePage() {
         <div className="section-shell">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="text-[15px] font-semibold text-accent md:text-base">Pack cadeau fin d'année · 3 parfums Haqqi ou SCENTLAB · 5 parfums de poche</p>
+              <p className="text-[15px] font-semibold text-accent md:text-base">3 parfums Haqqi ou SCENTLAB · 5 parfums de poche</p>
               <h1 className="mt-2 font-display text-[34px] font-semibold leading-[1.05] text-foreground md:text-5xl">
                 Compose ton pack
               </h1>
@@ -338,7 +338,7 @@ function CoffretSignaturePage() {
           </div>
 
           <StepTitle number={1}>Choisis ton pack</StepTitle>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 md:gap-4">
+          <div className="grid grid-cols-3 gap-2 md:gap-4">
             {collectionOrder.map((collection) => {
               const item = coffretOffers[collection];
               const active = collection === selectedCollection;
@@ -552,7 +552,7 @@ function CoffretSignaturePage() {
       </section>
 
       <div id="tuto" className="scroll-mt-20">
-        <TutoVideoSection pack={selectedCollection} />
+        <TutoVideoSection pack={selectedCollection === "cadeau" ? undefined : selectedCollection} />
       </div>
 
       <div className="fixed inset-x-0 bottom-0 z-50 border-t border-white/10 bg-primary pb-[max(10px,env(safe-area-inset-bottom))] pt-2 text-primary-foreground md:py-3 shadow-[0_-10px_30px_rgba(0,0,0,0.18)]">

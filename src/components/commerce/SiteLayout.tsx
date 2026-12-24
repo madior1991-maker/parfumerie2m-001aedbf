@@ -14,7 +14,6 @@ import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { CartDrawer } from "@/components/commerce/CartDrawer";
-import { GiftPackPopup } from "@/components/commerce/GiftPackPopup";
 import { WhatsAppLogo } from "@/components/commerce/WhatsAppLogo";
 import { useCart } from "@/hooks/useCart";
 import { cn } from "@/lib/utils";
@@ -270,13 +269,6 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
                 </div>
               </div>
             </div>
-            <Link
-              to="/nos-packs"
-              search={{ pack: "fin-annee" }}
-              className="nav-luxe inline-flex min-h-9 items-center gap-1.5 rounded-full bg-[#D4B26A] px-4 !text-[#0A2E22] transition-colors hover:bg-[#E2C88E]"
-            >
-              <span aria-hidden="true">🎁</span> Pack cadeau
-            </Link>
             {navItems.map((item) => (
               <Link
                 key={item.to}
@@ -377,27 +369,6 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
         style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
       >
         <div className="flex-1 overflow-y-auto pb-4">
-          <Link
-            to="/nos-packs"
-            search={{ pack: "fin-annee" }}
-            className="flex items-center gap-3 rounded-2xl bg-[#0E3B2C] p-2.5 pr-4 text-[#F7F1E4] shadow-md"
-          >
-            <img
-              src="/images/optimized/pack-cadeau-fin-annee-w400.webp"
-              alt=""
-              width={56}
-              height={56}
-              className="size-14 shrink-0 rounded-xl object-cover"
-            />
-            <span className="min-w-0 flex-1">
-              <span className="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#D4B26A]">Offre de fin d’année</span>
-              <span className="block font-display text-[20px] leading-tight text-[#F7F1E4]">Pack cadeau</span>
-              <span className="block text-[12.5px] text-[#F7F1E4]/85">
-                <b className="text-[#D4B26A]">35 000 F</b> au lieu de <s>42 000 F</s>
-              </span>
-            </span>
-            <span aria-hidden="true" className="text-xl text-[#D4B26A]">→</span>
-          </Link>
           <div className="mt-3 grid">
             {navItems.map((item) => (
               <Link
@@ -479,7 +450,6 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
       {/* Sur les fiches produits, le grand bouton WhatsApp suffit : la bulle le cachait sur mobile. */}
       {!open && !cartOpen && !location.pathname.startsWith("/boutique/") && location.pathname !== "/nos-packs" && <FloatingWhatsApp />}
       <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
-      <GiftPackPopup />
     </div>
   );
 }

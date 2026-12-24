@@ -45,7 +45,6 @@ function setMeta(html, attr, key, value) {
 // Liens de partage par pack (?pack=...) : chaque lien a son titre et son image.
 // vercel.json envoie /nos-packs?pack=X vers le fichier nos-packs-X.html.
 const packPages = [
-  { key: "fin-annee", title: "Pack cadeau fin d'année : 35 000 F au lieu de 42 000 F | 2M Parfumerie", desc: "1 Takeoff + 1 SCENTLAB + 1 Haqqi + 1 parfum de chambre au choix, et un parfum de poche offert. 35 000 F au lieu de 42 000 F. Compose ton pack et valide sur WhatsApp, livraison partout au Sénégal." },
   { key: "haqqi", title: "Pack Haqqi : 3 parfums au choix à 10 000 F | 2M Parfumerie", desc: "Choisis 3 parfums Haqqi pour 10 000 F et valide sur WhatsApp. Livraison partout au Sénégal, paiement à la livraison." },
   { key: "scentlab", title: "Pack SCENTLAB : 3 parfums au choix à 15 000 F | 2M Parfumerie", desc: "Choisis 3 parfums SCENTLAB pour 15 000 F et valide sur WhatsApp. Livraison partout au Sénégal, paiement à la livraison." },
   { key: "poche", title: "Pack parfums de poche : 5 au choix à 10 000 F | 2M Parfumerie", desc: "Choisis 5 parfums de poche pour 10 000 F et valide sur WhatsApp. Livraison partout au Sénégal, paiement à la livraison." },

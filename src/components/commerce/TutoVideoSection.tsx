@@ -5,14 +5,13 @@ import { Button } from "@/components/ui/button";
 import { WhatsAppLogo } from "@/components/commerce/WhatsAppLogo";
 
 const steps = [
-  { title: "Choisis ton pack", text: "Cadeau fin d’année 35 000 F, Haqqi 10 000 F, SCENTLAB 15 000 F ou Poche 10 000 F." },
-  { title: "Coche tes parfums", text: "4 pour le Pack cadeau (un par étape), 3 pour Haqqi et SCENTLAB, 5 pour la poche." },
+  { title: "Choisis ton pack", text: "Haqqi 10 000 F, SCENTLAB 15 000 F ou Poche 10 000 F." },
+  { title: "Coche tes parfums", text: "3 pour Haqqi et SCENTLAB, 5 pour la poche." },
   { title: "Envoie sur WhatsApp", text: "Le bouton s’allume quand ton pack est complet. Ta sélection part toute seule." },
   { title: "On te livre", text: "Réponse en moins d’1h, livraison partout au Sénégal." },
 ];
 
 const videos = [
-  { key: "cadeau", label: "Cadeau", src: "/videos/tuto-packs.mp4?v=3", poster: "/videos/tuto-packs-poster.jpg?v=3" },
   { key: "haqqi", label: "Haqqi", src: "/videos/tuto-pack-haqqi.mp4?v=3", poster: "/videos/tuto-pack-haqqi-poster.jpg?v=3" },
   { key: "scentlab", label: "SCENTLAB", src: "/videos/tuto-pack-scentlab.mp4?v=3", poster: "/videos/tuto-pack-scentlab-poster.jpg?v=3" },
   { key: "pocket", label: "Poche", src: "/videos/tuto-pack-poche.mp4?v=3", poster: "/videos/tuto-pack-poche-poster.jpg?v=3" },
@@ -98,7 +97,7 @@ export function TutoVideoSection({ pack }: { pack?: TutoKey }) {
             Commande ton pack en 40 secondes
           </h2>
           <p className="mt-3 max-w-xl text-muted-foreground">
-            Pack cadeau fin d’année, Haqqi, SCENTLAB ou parfums de poche : c’est le même chemin, et on livre partout au Sénégal.
+            Haqqi, SCENTLAB ou parfums de poche : c’est le même chemin, et on livre partout au Sénégal.
           </p>
           <ol className="mt-6 grid gap-3">
             {steps.map((step, index) => (
