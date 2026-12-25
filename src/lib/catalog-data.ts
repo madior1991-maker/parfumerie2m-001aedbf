@@ -811,6 +811,10 @@ const coffretProducts: { slug: string; name: string; brand: string; contents: st
   { slug: "lancome-la-vie-est-belle-mascara", name: "Coffret Lancôme La Vie est Belle (édition rouge)", brand: "Lancôme", contents: "eau de parfum, lait parfumé pour le corps 50 ml et mascara", family: "Femme", notes: "Iris · Praliné · Vanille" },
   { slug: "lancome-la-vie-est-belle-rose", name: "Coffret Lancôme La Vie est Belle (édition rose)", brand: "Lancôme", contents: "eau de parfum, lait parfumé pour le corps 50 ml et mascara", family: "Femme", notes: "Iris · Praliné · Vanille" },
   { slug: "narciso-rodriguez-for-her", name: "Coffret Narciso Rodriguez For Her", brand: "Narciso Rodriguez", contents: "eau de toilette, vaporisateur de voyage et lait pour le corps", family: "Femme", notes: "Musc · Osmanthus · Fleur d'oranger" },
+  // Ajoutés le 25/12/2026 (photos du stock réel).
+  { slug: "boss-bottled", name: "Coffret Boss Bottled", brand: "Hugo Boss", contents: "le flacon de parfum, un gel douche 100 ml et un déodorant stick 70 g", family: "Homme", notes: "Notes à préciser" },
+  { slug: "versace-eros-najim", name: "Coffret Versace Eros Najim", brand: "Versace", contents: "le parfum et un vaporisateur de voyage", family: "Homme", notes: "Notes à préciser" },
+  { slug: "gaultier-scandal-pour-homme", name: "Coffret Jean Paul Gaultier Scandal Pour Homme", brand: "Jean Paul Gaultier", contents: "le flacon, un déodorant spray 150 ml et un vaporisateur de voyage", family: "Homme", notes: "Notes à préciser" },
 ];
 
 const coffretCatalog: BoutiqueProduct[] = coffretProducts.map((product) => ({
