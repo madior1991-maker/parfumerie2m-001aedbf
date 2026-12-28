@@ -436,6 +436,58 @@ const takeoffCatalog: BoutiqueProduct[] = takeoffProducts.map((product) => ({
   description: `${product.name} par TAKEOFF Fragrance est une eau de parfum 100 ml de la collection Scent of Journey, disponible chez 2M Parfumerie à Dakar.`,
 }));
 
+// Takeoff ajoutés le 28/12/2026 (photos de la boutique). Notes : celles du parfum d'inspiration.
+const takeoffNewCatalog: BoutiqueProduct[] = [
+  {
+    name: "Munich",
+    ref: "Tom Ford Tobacco Vanille",
+    head: "Feuille de tabac · Épices",
+    heart: "Vanille · Cacao · Fève tonka",
+    base: "Fruits secs · Bois",
+    notes: "Tabac · Vanille · Cacao",
+    family: "Ambré épicé",
+    text: "Tabac doux, vanille chaude. Munich est inspiré de Tom Ford Tobacco Vanille : un parfum rond et gourmand, avec du cacao et de la fève tonka, à porter surtout le soir.",
+  },
+  {
+    name: "Singapore",
+    ref: "Creed Aventus",
+    head: "Ananas · Bergamote · Pomme · Cassis",
+    heart: "Bouleau · Patchouli · Jasmin",
+    base: "Musc · Mousse de chêne · Ambre gris",
+    notes: "Ananas · Bergamote · Bouleau",
+    family: "Fruité chypré",
+    text: "L'ananas en costume. Singapore est inspiré de Creed Aventus : un départ frais et fruité, puis un fond boisé et musqué. Facile à porter, au bureau comme en sortie.",
+  },
+  {
+    name: "Muscat",
+    ref: "Nasomatto Black Afgano",
+    head: "Notes vertes",
+    heart: "Café · Tabac · Résines",
+    base: "Oud · Encens",
+    notes: "Oud · Café · Encens",
+    family: "Boisé fumé",
+    text: "Café noir, encens, oud. Muscat est inspiré de Nasomatto Black Afgano : un parfum sombre et fumé, pour ceux qui aiment les sillages qui marquent.",
+  },
+].map((product) => {
+  const photo = `/images/optimized/takeoff-${product.name.toLowerCase()}`;
+  return {
+    name: product.name,
+    ref: product.ref,
+    notes: product.notes,
+    headNotes: product.head,
+    heartNotes: product.heart,
+    baseNotes: product.base,
+    price: 25000,
+    collection: "takeoff",
+    image: `${photo}-coffret-w800.webp`,
+    imageUrls: [`${photo}-coffret-w800.webp`, `${photo}-photo-w800.webp`],
+    family: product.family,
+    concentration: "Eau de parfum",
+    volume: "100 ml",
+    description: `${product.text} Eau de parfum 100 ml, collection Takeoff, disponible chez 2M Parfumerie à Dakar.`,
+  };
+});
+
 
 // SCENTLAB ajoutés depuis la liste du fournisseur (photos scentlabfragrance.com).
 const scentlabExtraProducts: {
@@ -1043,7 +1095,7 @@ export const outOfStockSlugs = new Set(["seoul", "seoul-louis-vuitton-imaginatio
   // Takeoff épuisés (28/12/2026) : Paris et New York.
   "paris-mfk-baccarat-rouge", "new-york-dior-sauvage-elixir"]);
 
-export const catalog: BoutiqueProduct[] = [...takeoffCatalog, ...scentlabCatalog, ...scentlabExtraCatalog, ...haqqiCatalog, ...pocketCatalog, ...libraryCatalog, ...coffretCatalog, ...dubaiCatalog, ...authenticCatalog, ...roomSprayCatalog].filter((product) => !outOfStockSlugs.has(slugifyProduct(product)));
+export const catalog: BoutiqueProduct[] = [...takeoffNewCatalog, ...takeoffCatalog, ...scentlabCatalog, ...scentlabExtraCatalog, ...haqqiCatalog, ...pocketCatalog, ...libraryCatalog, ...coffretCatalog, ...dubaiCatalog, ...authenticCatalog, ...roomSprayCatalog].filter((product) => !outOfStockSlugs.has(slugifyProduct(product)));
 
 // Adresse propre : minuscules, sans accents, mots séparés par des tirets.
 export function cleanSlug(value: string) {
