@@ -1,3 +1,4 @@
+import { withTakeoffPromo } from "@/lib/takeoff-promo";
 import { seoMeta } from "@/components/commerce/SeoText";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowLeft, Gift, RotateCcw } from "lucide-react";
@@ -40,7 +41,7 @@ export const Route = createFileRoute("/trouve-ton-parfum")({
 type Partial4 = Partial<Answers>;
 
 function QuizPage() {
-  const [products, setProducts] = useState<BoutiqueProduct[]>(catalog);
+  const [products, setProducts] = useState<BoutiqueProduct[]>(() => catalog.map(withTakeoffPromo));
   const [answers, setAnswers] = useState<Partial4>({});
   const [step, setStep] = useState(0);
 

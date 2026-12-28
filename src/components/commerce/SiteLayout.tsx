@@ -1,3 +1,4 @@
+import { takeoffPromoActive } from "@/lib/takeoff-promo";
 import { Link, useLocation } from "@tanstack/react-router";
 import {
   ChevronDown,
@@ -66,7 +67,7 @@ type SiteCollection = {
 const siteCollections: SiteCollection[] = [
   { label: "Haqqi", price: "Dès 4 000 F", to: "/collections/haqqi" },
   { label: "SCENTLAB", price: "6 000 F", to: "/collections/scentlab" },
-  { label: "Takeoff", price: "25 000 F", to: "/collections/takeoff" },
+  { label: "Takeoff", price: takeoffPromoActive() ? "20 000 F · promo" : "25 000 F", to: "/collections/takeoff" },
   { label: "Parfums de poche", price: "Pack de 5 à 10 000 F", to: "/collections/parfums-de-poches" },
   { label: "Parfums Dubai", price: "Dès 12 000 F", to: "/collections/parfums-dubai" },
   { label: "Parfums authentiques", price: "Les originaux", to: "/collections/parfums-authentiques" },

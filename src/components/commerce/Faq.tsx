@@ -1,3 +1,4 @@
+import { takeoffPromoActive, takeoffText } from "@/lib/takeoff-promo";
 import { Phone, Plus } from "lucide-react";
 import { useState } from "react";
 
@@ -15,7 +16,8 @@ export const faqs = [
   {
     question: "Combien coûte la livraison et en combien de temps ?",
     answer:
-      "Nous livrons partout au Sénégal : livraison rapide à Dakar (1 500 à 2 000 FCFA selon la zone) et en 24 à 48h dans les régions (2 000 FCFA). La livraison est offerte dès 75 000 FCFA d'achat, et pour 2 parfums Takeoff (50 000 FCFA).",
+      "Nous livrons partout au Sénégal : livraison rapide à Dakar (1 500 à 2 000 FCFA selon la zone) et en 24 à 48h dans les régions (2 000 FCFA). La livraison est offerte dès 75 000 FCFA d'achat, et pour 2 parfums Takeoff (50 000 FCFA)." +
+      (takeoffPromoActive() ? " Jusqu'au 31 décembre, elle est gratuite sur tous les Takeoff." : ""),
   },
   {
     question: "Comment passer une commande ?",
@@ -45,7 +47,7 @@ export const faqs = [
   {
     question: "Quelle est la différence entre vos collections ?",
     answer:
-      "· Haqqi — eaux de parfum 40 ml inspirées des grands parfums, dès 4 000 F (pack de 3 à 10 000 F)\n· SCENTLAB — eaux de parfum 50 ml inspirées des grands parfums, 6 000 F (pack de 3 à 15 000 F)\n· Takeoff — eaux de parfum 100 ml inspirées des grands parfums, aux noms de grandes villes, 25 000 F (les 2 à 50 000 F)\n· Parfums de poche — 50 ml faciles à emporter, pack de 5 à 10 000 F\n· Parfums Dubai — parfums orientaux : oud, rose, musc\n· Parfums authentiques — les originaux des grandes maisons\n· Callisto Paris — extraits de parfum de la maison Callisto Paris, 75 000 F\n· Soie Sublime Paris — extraits de parfum, 90 000 F au lieu de 120 000 F\n· Fragrance Library — eaux de parfum 100 ml, 30 000 F\n· Collections privées — Prestige Paris et Reef, dès 25 000 F\n· Coffrets — coffrets cadeaux des grandes maisons, 90 000 F",
+      takeoffText("· Haqqi — eaux de parfum 40 ml inspirées des grands parfums, dès 4 000 F (pack de 3 à 10 000 F)\n· SCENTLAB — eaux de parfum 50 ml inspirées des grands parfums, 6 000 F (pack de 3 à 15 000 F)\n· Takeoff — eaux de parfum 100 ml inspirées des grands parfums, aux noms de grandes villes, 25 000 F (les 2 à 50 000 F)\n· Parfums de poche — 50 ml faciles à emporter, pack de 5 à 10 000 F\n· Parfums Dubai — parfums orientaux : oud, rose, musc\n· Parfums authentiques — les originaux des grandes maisons\n· Callisto Paris — extraits de parfum de la maison Callisto Paris, 75 000 F\n· Soie Sublime Paris — extraits de parfum, 90 000 F au lieu de 120 000 F\n· Fragrance Library — eaux de parfum 100 ml, 30 000 F\n· Collections privées — Prestige Paris et Reef, dès 25 000 F\n· Coffrets — coffrets cadeaux des grandes maisons, 90 000 F"),
   },
 ];
 

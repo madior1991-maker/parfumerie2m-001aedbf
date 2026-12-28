@@ -1,3 +1,4 @@
+import { isTakeoff, TAKEOFF_REGULAR_PRICE, withTakeoffPromo } from "@/lib/takeoff-promo";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 const CART_KEY = "2m-cart";
@@ -16,7 +17,11 @@ function readCart(): CartItem[] {
   if (typeof window === "undefined") return [];
   try {
     const value = window.localStorage.getItem(CART_KEY);
-    return value ? JSON.parse(value) : [];
+    const items: CartItem[] = value ? JSON.parse(value) : [];
+    // Un panier enregistré avant ou après la promo reprend le prix Takeoff du jour.
+    return items.map((item) =>
+      isTakeoff(item.collection) ? withTakeoffPromo({ ...item, price: TAKEOFF_REGULAR_PRICE }) : item,
+    );
   } catch {
     return [];
   }

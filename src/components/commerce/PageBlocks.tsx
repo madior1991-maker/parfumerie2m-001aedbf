@@ -1,3 +1,4 @@
+import { takeoffPromoActive } from "@/lib/takeoff-promo";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Facebook, Instagram, Mail, MapPin, Phone } from "lucide-react";
 
@@ -53,9 +54,10 @@ export function ProductGrid({ limit }: { limit?: number }) {
 
 export function Ticker() {
   const items = [
+    ...(takeoffPromoActive() ? ["✦ PROMO Takeoff 20 000 F au lieu de 25 000 F · livraison gratuite jusqu'au 31 décembre"] : []),
     "✦ Haqqi dès 4 000 F",
     "✦ SCENTLAB 6 000 F · pack de 3 à 15 000 F",
-    "✦ Takeoff 25 000 F · les 2 à 50 000 F",
+    takeoffPromoActive() ? "✦ Duo Takeoff 40 000 F · livraison gratuite" : "✦ Takeoff 25 000 F · les 2 à 50 000 F",
     "✦ Parfums de poche · pack de 5 à 10 000 F",
     "✦ Livraison rapide à Dakar · 24 à 48h en régions",
     "✦ Livraison offerte dès 75 000 F",

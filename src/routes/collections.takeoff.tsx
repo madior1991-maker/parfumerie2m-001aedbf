@@ -1,3 +1,4 @@
+import { takeoffPromoActive } from "@/lib/takeoff-promo";
 import { createFileRoute } from "@tanstack/react-router";
 
 import takeoffPoster from "@/assets/poster takeoff.jpeg";
@@ -39,7 +40,11 @@ export const Route = createFileRoute("/collections/takeoff")({
       collection="takeoff"
       eyebrow="Collection Takeoff — Scent of Journey"
       h1="Takeoff — Scent of Journey, la collection voyage de 2M Parfumerie"
-      intro="Takeoff est la collection signature de 2M Parfumerie : des parfums inspirés des grandes villes du monde — Paris, New York, Dubai, Rome, Lisbon, Capri et bien d'autres. Chaque flacon (Eau de Parfum, 100 ml) est à 25 000 FCFA. Les 2 à 50 000 FCFA, livraison offerte. Commande sur WhatsApp, livraison rapide à Dakar, 24 à 48h en régions."
+      intro={
+        takeoffPromoActive()
+          ? "Takeoff est la collection signature de 2M Parfumerie : des parfums inspirés des grandes villes du monde — Stockholm, Berlin, Budapest, Samarkand, Capri et bien d'autres. Promo jusqu'au 31 décembre : 20 000 FCFA le flacon de 100 ml au lieu de 25 000, le duo à 40 000 FCFA, livraison gratuite. Commande sur WhatsApp, livraison rapide à Dakar, 24 à 48h en régions."
+          : "Takeoff est la collection signature de 2M Parfumerie : des parfums inspirés des grandes villes du monde — Stockholm, Berlin, Budapest, Samarkand, Capri et bien d'autres. Chaque flacon (Eau de Parfum, 100 ml) est à 25 000 FCFA. Les 2 à 50 000 FCFA, livraison offerte. Commande sur WhatsApp, livraison rapide à Dakar, 24 à 48h en régions."
+      }
       heroImage={takeoffMoscow}
       heroImageAlt="Parfum Takeoff Moscow, inspiré de Xerjoff La Capitale"
     >

@@ -1,3 +1,4 @@
+import { takeoffPromoActive, withTakeoffPromo } from "@/lib/takeoff-promo";
 import { cn } from "@/lib/utils";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowDown, Check, Handshake, ShieldCheck, Truck } from "lucide-react";
@@ -74,19 +75,19 @@ const finalMessage = "Bonjour 2M Parfumerie 👋 Je cherche un parfum. Pouvez-vo
 const heroPrices = [
   { label: "Haqqi", price: "dès 4 000 F", to: "/collections/haqqi" },
   { label: "SCENTLAB", price: "6 000 F", to: "/collections/scentlab" },
-  { label: "Takeoff", price: "25 000 F", to: "/collections/takeoff" },
+  { label: "Takeoff", price: takeoffPromoActive() ? "20 000 F au lieu de 25 000 F" : "25 000 F", to: "/collections/takeoff" },
 ] as const;
 
 const homeCollections = [
   { name: "Haqqi", price: "Dès 4 000 F", note: "Pack de 3 à 10 000 F", image: "/images/home/tuile-haqqi.webp", to: "/collections/haqqi" },
   { name: "SCENTLAB", price: "6 000 F", note: "Pack de 3 à 15 000 F", image: "/images/home/tuile-scentlab.webp", to: "/collections/scentlab" },
-  { name: "Takeoff", price: "25 000 F", note: "Les 2 à 50 000 F", image: "/images/home/tuile-takeoff.webp", to: "/collections/takeoff" },
+  { name: "Takeoff", price: takeoffPromoActive() ? "20 000 F" : "25 000 F", note: takeoffPromoActive() ? "Au lieu de 25 000 F" : "Les 2 à 50 000 F", image: "/images/home/tuile-takeoff.webp", to: "/collections/takeoff" },
   { name: "Parfums Dubai", price: "Dès 12 000 F", note: "Parfums orientaux", image: "/images/home/tuile-dubai.webp", to: "/collections/parfums-dubai" },
   { name: "Parfums de poche", price: "Pack de 5", note: "10 000 F", image: "/images/home/tuile-poche.webp", to: "/collections/parfums-de-poches" },
   { name: "Parfums authentiques", price: "Originaux", note: "Grandes maisons", image: "/images/home/tuile-authentiques.webp", to: "/collections/parfums-authentiques" },
   { name: "Callisto Paris", price: "75 000 F", note: "Extraits de parfum", image: "/images/home/tuile-callisto.webp", to: "/collections/callisto-paris" },
   { name: "Soie Sublime Paris", price: "90 000 F", note: "Au lieu de 120 000 F", image: "/images/home/tuile-soie-sublime.webp", to: "/collections/soie-sublime" },
-  { name: "Collections privées", price: "Dès 25 000 F", note: "Éditions rares", image: "/images/home/tuile-privees.webp", to: "/collections/collections-privees" },
+  { name: "Collections privées", price: "Dès 25 000 F", note: "Éditions rares", image: "/images/home/tuile-privees.webp", to: "/collections/collections-privees" },
   { name: "Coffrets", price: "90 000 F", note: "Prêts à offrir", image: "/images/home/tuile-coffrets.webp", to: "/collections/coffrets" },
   { name: "Fragrance Library", price: "30 000 F", note: "Un roman par flacon", image: "/images/home/tuile-library.webp", to: "/collections/fragrance-library" },
   { name: "Parfums de chambre", price: "5 000 F", note: "SCENTLAB · 500 ml", image: "/images/home/tuile-parfums-de-chambre.webp", to: "/collections/parfums-de-chambre" },
@@ -136,7 +137,7 @@ function pickFeaturedProducts(products: BoutiqueProduct[], period = currentPerio
   }).filter((product): product is BoutiqueProduct => Boolean(product));
 }
 
-const fallbackFeaturedProducts = pickFeaturedProducts(catalog);
+const fallbackFeaturedProducts = pickFeaturedProducts(catalog.map(withTakeoffPromo));
 
 const promises = [
   {

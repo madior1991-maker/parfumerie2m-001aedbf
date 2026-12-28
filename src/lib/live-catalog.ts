@@ -1,3 +1,4 @@
+import { withTakeoffPromo } from "@/lib/takeoff-promo";
 import { useEffect, useState } from "react";
 import haqqiHdPhotos from "@/lib/haqqi-hd-photos.json";
 import type { Database } from "@/integrations/supabase/types";
@@ -30,7 +31,7 @@ export function mergeLiveCatalog(productRows: ProductRow[]) {
     .filter((product) => !catalogSlugs.has(product.slug) && !outOfStockSlugs.has(product.slug) && product.description !== DELETED_PRODUCT_MARKER)
     .map((product) => productFromRow(product));
 
-  return [...mergedCatalog, ...extraProducts];
+  return [...mergedCatalog, ...extraProducts].map(withTakeoffPromo);
 }
 
 // Les parfums Callisto Paris forment leur propre collection,

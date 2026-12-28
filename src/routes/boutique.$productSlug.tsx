@@ -1,3 +1,4 @@
+import { isTakeoff, takeoffPromoActive, withTakeoffPromo } from "@/lib/takeoff-promo";
 import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Phone } from "lucide-react";
 import { GuaranteeStrip } from "@/components/commerce/Guarantee";
@@ -42,7 +43,8 @@ const SEO_KEYWORDS: Record<string, string> = {
 
 export const Route = createFileRoute("/boutique/$productSlug")({
   head: ({ params }) => {
-    const product = findProductBySlug(params.productSlug);
+    const found = findProductBySlug(params.productSlug);
+    const product = found ? withTakeoffPromo(found) : found;
     const url = `https://www.2mparfumeriedk.com/boutique/${cleanSlug(params.productSlug)}`;
     // Produits ajoutés depuis l'admin : absents du catalogue local, on part du nom dans l'adresse.
     const slugName = cleanSlug(params.productSlug)
@@ -122,7 +124,7 @@ export const Route = createFileRoute("/boutique/$productSlug")({
 
 function ProductPage() {
   const { productSlug } = Route.useParams();
-  const [products, setProducts] = useState<BoutiqueProduct[]>(() => catalog);
+  const [products, setProducts] = useState<BoutiqueProduct[]>(() => catalog.map(withTakeoffPromo));
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
@@ -340,7 +342,9 @@ function ProductTemplate({ product, products }: { product: BoutiqueProduct; prod
               <Phone className="size-4" aria-hidden="true" /> Ou appeler : {displayPhone}
             </a>
             <p className="mt-1 text-center text-[12px] text-muted-foreground">
-              Paiement Wave, Orange Money ou espèces · Livraison offerte dès 75 000 FCFA
+              {isTakeoff(product.collection) && takeoffPromoActive()
+                ? "Promo jusqu'au 31 décembre : livraison gratuite, le duo à 40 000 FCFA · Paiement Wave, Orange Money ou espèces"
+                : "Paiement Wave, Orange Money ou espèces · Livraison offerte dès 75 000 FCFA"}
             </p>
             <GuaranteeStrip />
 

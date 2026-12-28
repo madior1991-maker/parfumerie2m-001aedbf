@@ -1,3 +1,4 @@
+import { takeoffText } from "@/lib/takeoff-promo";
 import { useLocation } from "@tanstack/react-router";
 
 import seoContent from "@/lib/seo-content.json";
@@ -17,7 +18,7 @@ export function SeoText({ path }: { path?: string }) {
         )}
         <div className="mt-4 space-y-3 text-[15px] leading-7 text-foreground/80">
           {entry.paragraphs.map((text) => (
-            <p key={text}>{text}</p>
+            <p key={text}>{takeoffText(text, /takeoff/i.test(text) || path === "/collections/takeoff" || location.pathname === "/collections/takeoff")}</p>
           ))}
         </div>
         {entry.links?.length ? (
@@ -28,7 +29,7 @@ export function SeoText({ path }: { path?: string }) {
                   href={href}
                   className="inline-flex rounded-full border border-accent/40 bg-background px-4 py-2 text-sm font-semibold text-accent hover:border-accent"
                 >
-                  {label}
+                  {takeoffText(label)}
                 </a>
               </li>
             ))}
