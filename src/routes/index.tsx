@@ -281,6 +281,7 @@ function Index() {
         <div className="relative z-10 grid items-stretch lg:min-h-[calc(100svh-5rem)] lg:grid-cols-[minmax(0,55fr)_minmax(0,45fr)]">
           <div className="section-shell z-10 order-1 flex items-center py-6 md:py-10 lg:w-auto lg:pl-[max(2rem,calc((100vw-1180px)/2))] lg:pr-10">
             <div className="max-w-2xl">
+              {takeoffPromoActive() ? <TakeoffPromo /> : null}
               <h1
                 className="fade-up font-display text-4xl font-semibold leading-[1.1] text-foreground md:text-5xl xl:text-6xl"
                 style={{ animationDelay: "120ms" }}
@@ -639,5 +640,26 @@ function HomeHeader({ title, subtitle }: { title: string; subtitle: string }) {
       <h2 className="font-display text-[32px] font-medium text-foreground md:text-5xl">{title}</h2>
       <p className="mt-4 text-muted-foreground">{subtitle}</p>
     </div>
+  );
+}
+
+// Encart promo Takeoff : disparaît tout seul à la fin de la promo (voir lib/takeoff-promo.ts).
+function TakeoffPromo() {
+  return (
+    <Link
+      to="/collections/takeoff"
+      className="mb-7 grid grid-cols-[minmax(0,1fr)_34%] items-center gap-2 overflow-hidden rounded-2xl bg-accent py-4 pl-5 pr-3 text-primary-foreground shadow-card transition-transform hover:-translate-y-0.5 md:py-5 md:pl-7"
+    >
+      <span className="block">
+        <span className="block text-sm font-semibold text-[#D4B26A]">Promo Takeoff, jusqu'au 31 décembre</span>
+        <span className="mt-1 block whitespace-nowrap text-[28px] font-bold leading-tight md:text-4xl">20 000 F</span>
+        <span className="block text-sm">
+          au lieu de <s>25 000 F</s>
+        </span>
+        <span className="mt-2 block text-sm font-semibold">Le duo à 40 000 F, livraison gratuite</span>
+        <span className="mt-3 inline-flex rounded-full bg-[#D4B26A] px-4 py-2 text-sm font-bold text-[#0E3B2C]">Voir les parfums</span>
+      </span>
+      <img src="/images/home/promo-takeoff.webp" alt="Trois parfums Takeoff : Berlin, Stockholm et Capri" width={560} height={520} className="h-auto w-full" />
+    </Link>
   );
 }
